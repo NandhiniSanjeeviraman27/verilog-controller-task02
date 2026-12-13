@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"All 16 supplied cases match expected_output; y = 1 only for T08 (reset=0, enable=1, input_a=1, input_b=1)",16 of 16 cases passed; y = 1 only for T08,PASS,controller_tt.PNG
+T02,Missing or empty input,"input_b unknown (x) with reset=0, enable=1, input_a=1: y = x (output cannot be decided)",y = x for input_b = x. Extra check: input_a = x with enable = 0 gave y = 0 (a zero input decides the AND),PASS,validation_transcript.png
+T03,Constraint violation,"reset undriven (z) with enable=1, input_a=1, input_b=1: y = x (design does not reject the invalid input)",y = x for reset = z; the design passed the unknown value to the output and did not reject it,PASS,validation_transcript.png
